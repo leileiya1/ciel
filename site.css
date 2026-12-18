@@ -1,0 +1,42 @@
+/* Ciel 网站公用样式：隐私政策和支持页共用。苹果式的简洁排版，跟随系统浅色/深色。 */
+:root {
+  --bg: #fbfaf8; --text: #1d1d1f; --muted: #6e6e73; --line: #e5e3df; --accent: #3c557a;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0f1420; --text: #f2f2f4; --muted: #9a9aa2; --line: #262c3a; --accent: #a9bfd8; }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 17px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans", "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+header, main, footer { max-width: 680px; margin: 0 auto; padding: 0 24px; }
+header { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: .01em; }
+.dot { width: 22px; height: 22px; border-radius: 7px; background: linear-gradient(180deg, #1e2a44, #3c557a 40%, #8fa6bc 70%, #f3d3bc); }
+.langs { display: flex; gap: 16px; font-size: 14px; }
+.langs a { color: var(--muted); text-decoration: none; }
+.langs a.on { color: var(--text); font-weight: 600; }
+article { display: none; padding: 24px 0 48px; }
+article.on { display: block; }
+h1 { font-size: 40px; line-height: 1.15; letter-spacing: -.02em; margin: 24px 0 8px; font-weight: 700; }
+h2 { font-size: 21px; margin: 40px 0 8px; font-weight: 600; }
+.meta { color: var(--muted); font-size: 14px; margin: 0 0 24px; }
+.lead { font-size: 21px; line-height: 1.5; margin: 0 0 8px; }
+p, li, dd { color: var(--text); }
+ul { padding-left: 1.2em; }
+dt { font-weight: 600; margin-top: 16px; }
+dd { margin: 4px 0 0; }
+a { color: var(--accent); }
+details { border-bottom: 1px solid var(--line); padding: 14px 0; }
+details:first-of-type { border-top: 1px solid var(--line); }
+summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--muted); font-weight: 400; }
+details[open] summary::after { content: "−"; }
+details p { margin: 10px 0 2px; color: var(--muted); }
+.links { margin-top: 32px; font-size: 15px; }
+footer { color: var(--muted); font-size: 13px; padding-bottom: 40px; border-top: 1px solid var(--line); padding-top: 20px; }
+@media (max-width: 480px) { h1 { font-size: 32px; } .lead { font-size: 19px; } }
